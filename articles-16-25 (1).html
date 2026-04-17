@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Статьи 16–25 — ФиксБаг контент-план</title>
+<style>
+  body { font-family: 'Segoe UI', sans-serif; max-width: 900px; margin: 0 auto; padding: 32px 20px; color: #1a1a1a; line-height: 1.7; background: #f8f7f4; }
+  h1 { font-size: 2rem; border-bottom: 3px solid #1a56db; padding-bottom: 12px; margin-bottom: 8px; }
+  h2 { font-size: 1.45rem; color: #1a56db; margin-top: 36px; margin-bottom: 12px; }
+  h3 { font-size: 1.1rem; margin-top: 24px; margin-bottom: 8px; }
+  p { margin-bottom: 12px; }
+  ul, ol { padding-left: 22px; margin-bottom: 14px; }
+  li { margin-bottom: 6px; line-height: 1.65; }
+  .article-block { background: #fff; border: 1px solid #e2e0db; border-radius: 10px; padding: 36px; margin: 48px 0; }
+  .meta { color: #888; font-size: .85rem; margin-bottom: 20px; }
+  .intro { background: #eff6ff; border-left: 4px solid #1a56db; padding: 16px 20px; border-radius: 0 8px 8px 0; margin: 20px 0 24px; }
+  .steps { list-style: none; padding: 0; margin: 0; }
+  .steps li { display: flex; gap: 14px; margin-bottom: 16px; align-items: flex-start; }
+  .step-n { background: #1a56db; color: #fff; border-radius: 50%; min-width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .9rem; flex-shrink: 0; margin-top: 2px; }
+  .step-body { flex: 1; }
+  .step-body strong { display: block; margin-bottom: 4px; }
+  .faq-q { font-weight: 700; margin-top: 18px; margin-bottom: 4px; color: #1a1a1a; }
+  .related { background: #f0f4ff; border-radius: 8px; padding: 16px 22px; margin-top: 32px; }
+  .related h3 { margin: 0 0 10px; font-size: .95rem; color: #1a56db; }
+  .related ul { margin: 0; padding-left: 18px; }
+  .related li { margin-bottom: 5px; font-size: .9rem; }
+  .badge { display: inline-block; font-size: .72rem; font-weight: 700; padding: 3px 10px; border-radius: 4px; color: #fff; margin-bottom: 12px; letter-spacing: .3px; }
+  .badge-net { background: #d97706; }
+  .badge-win { background: #0078d4; }
+  .badge-and { background: #3ddc84; color: #1a1a1a; }
+  .badge-app { background: #7c3aed; }
+  .seo-box { background: #fffbeb; border: 1px solid #f59e0b; border-radius: 6px; padding: 12px 16px; font-size: .85rem; margin-bottom: 20px; line-height: 1.6; }
+  .seo-box strong { color: #92400e; }
+  code { background: #f3f3f3; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; font-size: .875em; color: #c0392b; }
+  pre { background: #1e1e1e; color: #d4d4d4; padding: 14px 18px; border-radius: 6px; overflow-x: auto; font-size: .875rem; line-height: 1.6; margin: 14px 0; }
+  .info-box { padding: 13px 17px; border-radius: 7px; margin: 18px 0; font-size: .95rem; line-height: 1.65; }
+  .info-blue   { background: #eff6ff; border-left: 4px solid #3b82f6; }
+  .info-yellow { background: #fffbeb; border-left: 4px solid #f59e0b; }
+  .info-green  { background: #f0fdf4; border-left: 4px solid #22c55e; }
+  .toc-wrap { background: #fafafa; border: 1px solid #e2e0db; border-radius: 7px; padding: 18px 22px; margin: 20px 0 28px; }
+  .toc-wrap h3 { margin: 0 0 10px; font-size: .82rem; text-transform: uppercase; letter-spacing: .6px; color: #999; font-weight: 700; }
+  .toc-wrap ol { margin: 0; padding-left: 18px; }
+  .toc-wrap li { margin-bottom: 4px; font-size: .9rem; }
+  .index-nav { background: #fff; border: 1px solid #e2e0db; border-radius: 8px; padding: 20px 24px; margin-bottom: 32px; }
+  .index-nav h2 { margin: 0 0 14px; font-size: 1rem; color: #888; text-transform: uppercase; letter-spacing: .5px; }
+  .index-nav ol { margin: 0; padding-left: 20px; columns: 2; gap: 24px; }
+  .index-nav li { margin-bottom: 5px; font-size: .875rem; break-inside: avoid; }
+  hr { border: none; border-top: 1px solid #e2e0db; margin: 48px 0; }
+  .article-num { font-size: .8rem; font-weight: 700; color: #bbb; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: .9rem; }
+  th { background: #f0f4ff; text-align: left; padding: 10px 14px; border: 1px solid #e2e0db; font-weight: 700; }
+  td { padding: 9px 14px; border: 1px solid #e2e0db; vertical-align: top; }
+  tr:nth-child(even) td { background: #fafafa; }
+</style>
+</head>
+<body>
+
+<h1>⚙ ФиксБаг — Статьи 16–25</h1>
+<p style="color:#888; font-size:.9rem">10 полных статей · SEO-структура · перелинковка · FAQ</p>
+
+<div class="index-nav">
+  <h2>Навигация по статьям</h2>
+  <ol>
+    <li><a href="#art16">Ошибка 0x80070005 в Windows</a></li>
+    <li><a href="#art17">Телефон Android зависает</a></li>
+    <li><a href="#art18">Zoom — не работает камера</a></li>
+    <li><a href="#art19">Windows Update застрял на 0%</a></li>
+    <li><a href="#art20">ERR_CONNECTION_REFUSED в Chrome</a></li>
+    <li><a href="#art21">Android не заряжается</a></li>
+    <li><a href="#art22">ВКонтакте не открывается</a></li>
+    <li><a href="#art23">Windows 10 не запускается — чёрный экран</a></li>
+    <li><a href="#art24">Ошибка 403 Forbidden</a></li>
+    <li><a href="#art25">Не работает микрофон в Zoom</a></li>
+  </ol>
+</div>
+
+
+<!-- =====================================================
+     СТАТЬЯ 16
+     ===================================================== -->
+<div class="article-block" id="art16">
+<div class="article-num">Статья № 16 · Windows</div>
+<span class="badge badge-win">Windows</span>
+
+<div class="seo-box">
+  <strong>Title:</strong> Ошибка 0x80070005 в Windows — отказано в доступе, как исправить<br>
+  <strong>Description:</strong> Ошибка 0x80070005 «Отказано в доступе» при обновлении или установке Windows? 7 пошаговых способов исправить: права, антивирус, SFC, сброс компонентов.<br>
+  <strong>URL:</strong> /oshibka-0x80070005-windows
+</div>
+
+<h2>Ошибка 0x80070005 в Windows: «Отказано в доступе» — 7 способов исправить</h2>
+<div class="meta">Категория: Windows · Обновлено: декабрь 2024 · Время чтения: 7 мин</div>
+
+<div class="toc-wrap">
+  <h3>Содержание</h3>
+  <ol>
+    <li>Что означает код 0x80070005</li>
+    <li>В каких ситуациях появляется</li>
+    <li>Пошаговое решение</li>
+    <li>Дополнительные способы</li>
+    <li>FAQ</li>
+    <li>Итог</li>
+  </ol>
+</div>
+
+<div class="intro">
+  Запускаете обновление Windows — и видите: <strong>«Ошибка 0x80070005: Отказано в доступе»</strong>. Или то же самое при установке программы, копировании файлов, активации системы. Этот код означает одно: Windows пытается выполнить операцию, на которую у неё нет разрешений. Причина — не в самой системе, а в настройках прав доступа или в программе, которая блокирует действие.
+</div>
+
+<h3>Что означает код 0x80070005</h3>
+<p>В шестнадцатеричном виде <code>0x80070005</code> соответствует системному коду ошибки <code>ERROR_ACCESS_DENIED</code> — «Доступ запрещён». Windows не может записать, изменить или прочитать нужный файл или ключ реестра. Это может быть как случайная блокировка, так и намеренная защита системных ресурсов.</p>
+
+<h3>В каких ситуациях появляется ошибка</h3>
+<ul>
+  <li>При обновлении Windows (Windows Update)</li>
+  <li>При установке программ или игр</li>
+  <li>При активации Windows</li>
+  <li>При копировании или удалении системных файлов</li>
+  <li>При изменении прав доступа к папкам</li>
+  <li>При работе с реестром</li>
+</ul>
+
+<h3>Пошаговое решение</h3>
+<ul class="steps">
+  <li>
+    <div class="step-n">1</div>
+    <div class="step-body">
+      <strong>Запустите операцию от имени администратора</strong>
+      Самый простой шаг. Кликните правой кнопкой на установщике или ярлыке → «Запуск от имени администратора». Для Windows Update: откройте командную строку от администратора (Win+X → «Командная строка (администратор)») и выполните <code>wuauclt /detectnow</code>. Большинство случаев ошибки 0x80070005 решаются именно так.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">2</div>
+    <div class="step-body">
+      <strong>Временно отключите антивирус и защитник Windows</strong>
+      Антивирусы часто блокируют запись файлов обновлений, вызывая ошибку доступа. Откройте «Безопасность Windows» → «Защита от вирусов и угроз» → «Параметры защиты» → временно отключите «Защиту в режиме реального времени». Попробуйте установить обновление. После — обязательно включите защиту обратно.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">3</div>
+    <div class="step-body">
+      <strong>Очистите папку временных файлов Windows Update</strong>
+      Остановите службу: командная строка от администратора → <code>net stop wuauserv</code>. Затем откройте папку <code>C:\Windows\SoftwareDistribution\Download</code> и удалите всё её содержимое. Запустите службу: <code>net start wuauserv</code>. Теперь обновление будет загружено заново с чистого листа.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">4</div>
+    <div class="step-body">
+      <strong>Запустите средство устранения неполадок Windows Update</strong>
+      <code>Параметры → Обновление и безопасность → Устранение неполадок → Дополнительные средства устранения неполадок → Центр обновления Windows → Запустить</code>. Инструмент автоматически находит и исправляет типичные проблемы с правами и службами обновления.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">5</div>
+    <div class="step-body">
+      <strong>Проверьте и исправьте системные файлы</strong>
+      Командная строка от администратора:<br>
+      <code>sfc /scannow</code> — дождитесь завершения.<br>
+      Затем: <code>DISM /Online /Cleanup-Image /RestoreHealth</code><br>
+      Перезагрузите компьютер. Повреждённые системные файлы часто приводят к ошибкам прав доступа.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">6</div>
+    <div class="step-body">
+      <strong>Сбросьте компоненты Windows Update</strong>
+      Выполните в командной строке от администратора поочерёдно:
+      <pre>net stop wuauserv
+net stop cryptSvc
+net stop bits
+net stop msiserver
+ren C:\Windows\SoftwareDistribution SoftwareDistribution.old
+ren C:\Windows\System32\catroot2 catroot2.old
+net start wuauserv
+net start cryptSvc
+net start bits
+net start msiserver</pre>
+      Перезагрузитесь и запустите обновление снова.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">7</div>
+    <div class="step-body">
+      <strong>Исправьте права доступа к проблемной папке вручную</strong>
+      Если ошибка при копировании конкретного файла: найдите папку → правая кнопка → «Свойства» → «Безопасность» → «Изменить» → добавьте группу «Все» с полными правами. Для системных папок может потребоваться сначала взять «Владение» через «Дополнительно → Изменить» напротив «Владелец».
+    </div>
+  </li>
+</ul>
+
+<h3>Дополнительные способы</h3>
+<p><strong>UAC (Контроль учётных записей):</strong> если UAC отключён — включите его обратно. Парадоксально, но отключённый UAC иногда ломает механизм повышения привилегий и вызывает ошибку 0x80070005.</p>
+<p><strong>Создайте новую учётную запись администратора:</strong> иногда текущий профиль пользователя повреждён. Создайте новую учётку с правами администратора (<code>Параметры → Учётные записи → Семья и другие пользователи</code>) и попробуйте операцию из неё.</p>
+
+<h3>FAQ</h3>
+
+<div class="faq-q">Ошибка 0x80070005 при активации Windows — что делать?</div>
+<p>Попробуйте активацию через командную строку от администратора: <code>slmgr /ato</code>. Если не помогает — проверьте, не блокирует ли антивирус подключение к серверам активации Microsoft. Временно отключите его и повторите.</p>
+
+<div class="faq-q">Ошибка возникает при установке конкретной программы</div>
+<p>Запустите установщик от имени администратора. Если не помогает — проверьте, не помечена ли папка установки как «Только для чтения». Попробуйте установить программу в другую папку (например, <code>D:\Programs</code> вместо <code>C:\Program Files</code>).</p>
+
+<div class="faq-q">Ошибка 0x80070005 в магазине Microsoft Store</div>
+<p>Сбросьте магазин: <code>Win+R → wsreset</code>. Дождитесь открытия Store. Если не помогло — зайдите в <code>Параметры → Приложения → Microsoft Store → Дополнительные параметры → Сбросить</code>.</p>
+
+<div class="faq-q">Помогает ли восстановление системы при ошибке 0x80070005?</div>
+<p>Да, если ошибка появилась после конкретного обновления или установки программы. Win+R → <code>rstrui</code> → выберите точку восстановления до появления ошибки. Данные при этом сохранятся.</p>
+
+<p><strong>Итог.</strong> Ошибка 0x80070005 в Windows решается в большинстве случаев двумя шагами: запустить от имени администратора и временно отключить антивирус. Если обновления не устанавливаются — очистите папку SoftwareDistribution и сбросьте компоненты Windows Update. Проверка системных файлов через <code>sfc /scannow</code> устраняет более глубокие причины.</p>
+
+<div class="related">
+  <h3>📎 Похожие статьи</h3>
+  <ul>
+    <li><a href="/windows-update-zastyol-0-procentov">Windows Update застрял на 0% — что делать</a></li>
+    <li><a href="/oshibka-0x80004005-windows">Как исправить ошибку 0x80004005 в Windows</a></li>
+    <li><a href="/oshibka-aktivatsii-windows-0xc004f074">Ошибка активации Windows 0xC004F074 — как исправить</a></li>
+  </ul>
+</div>
+</div>
+
+
+<!-- =====================================================
+     СТАТЬЯ 17
+     ===================================================== -->
+<div class="article-block" id="art17">
+<div class="article-num">Статья № 17 · Android</div>
+<span class="badge badge-and">Android</span>
+
+<div class="seo-box">
+  <strong>Title:</strong> Телефон Android зависает и не реагирует — что делать<br>
+  <strong>Description:</strong> Android завис и не реагирует на нажатия? Принудительная перезагрузка, очистка кэша, безопасный режим — пошаговое руководство для всех моделей.<br>
+  <strong>URL:</strong> /telefon-android-zavisaet
+</div>
+
+<h2>Телефон Android зависает и не реагирует: 8 способов исправить</h2>
+<div class="meta">Категория: Android · Обновлено: декабрь 2024 · Время чтения: 6 мин</div>
+
+<div class="toc-wrap">
+  <h3>Содержание</h3>
+  <ol>
+    <li>Почему Android зависает</li>
+    <li>Что делать прямо сейчас — экстренные меры</li>
+    <li>Как предотвратить зависания</li>
+    <li>FAQ</li>
+    <li>Итог</li>
+  </ol>
+</div>
+
+<div class="intro">
+  Экран телефона замер, нажатия не срабатывают, приложение не закрывается — классическое зависание Android. Иногда через минуту всё само приходит в норму. Иногда телефон нужно принудительно перезагружать. Если зависания происходят регулярно — это сигнал: система перегружена, памяти не хватает или одно из приложений «течёт». Разберём причины и решения.
+</div>
+
+<h3>Почему Android зависает</h3>
+<ul>
+  <li><strong>Нехватка оперативной памяти (RAM)</strong> — слишком много приложений одновременно</li>
+  <li><strong>Переполненное хранилище</strong> — менее 500 МБ свободного места парализует систему</li>
+  <li><strong>Перегрев процессора</strong> — во время игр или зарядки в жару</li>
+  <li><strong>Проблемное приложение</strong> — утечка памяти или бесконечный цикл</li>
+  <li><strong>Устаревшая прошивка</strong> с незакрытыми багами</li>
+  <li><strong>Повреждённый системный кэш</strong></li>
+  <li><strong>Аппаратная проблема</strong> — неисправная память или перегрев</li>
+</ul>
+
+<h3>Экстренные меры: телефон завис прямо сейчас</h3>
+<ul class="steps">
+  <li>
+    <div class="step-n">1</div>
+    <div class="step-body">
+      <strong>Подождите 1–2 минуты</strong>
+      Иногда Android просто «думает» — обрабатывает тяжёлую операцию. Не нажимайте ничего лишнего — это только усугубит ситуацию. Если через 2 минуты реакции нет — переходите к следующему шагу.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">2</div>
+    <div class="step-body">
+      <strong>Принудительная перезагрузка</strong>
+      Зажмите кнопку питания + кнопку уменьшения громкости одновременно на 10–15 секунд. Телефон перезагрузится принудительно. На некоторых моделях Samsung — кнопка питания + Home. На устройствах без съёмного аккумулятора — это единственный способ «выдернуть шнур».
+    </div>
+  </li>
+  <li>
+    <div class="step-n">3</div>
+    <div class="step-body">
+      <strong>Если экран не реагирует, но телефон живой</strong>
+      Попробуйте нажать кнопку питания один раз (заблокировать экран) и разблокировать снова. Иногда это «встряхивает» зависший интерфейс. Также попробуйте нажать кнопку «Домой» — она переносит пользователя на рабочий стол, минуя зависший процесс.
+    </div>
+  </li>
+</ul>
+
+<h3>Как предотвратить зависания в будущем</h3>
+<ul class="steps">
+  <li>
+    <div class="step-n">4</div>
+    <div class="step-body">
+      <strong>Освободите внутреннее хранилище</strong>
+      <code>Настройки → Хранилище</code>. Цель — не менее 1–2 ГБ свободного места. Удалите ненужные приложения, очистите загрузки, перенесите фото в облако (Google Фото). Можно использовать встроенную очистку: «Освободить место» на большинстве Android.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">5</div>
+    <div class="step-body">
+      <strong>Очистите кэш всех приложений разом</strong>
+      На Android 12 и новее: <code>Настройки → Хранилище → Кэшированные данные → Очистить</code>. На старых версиях придётся чистить каждое приложение вручную или использовать сторонний оптимизатор. Суммарный кэш всех приложений может занимать 2–5 ГБ.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">6</div>
+    <div class="step-body">
+      <strong>Найдите и удалите проблемное приложение</strong>
+      Загрузитесь в безопасный режим: зажмите «Выключить» → долго удержите пункт «Выключение» → согласитесь на «Безопасный режим». В этом режиме работают только системные приложения. Если зависаний нет — виновато одно из установленных приложений. Удаляйте последние установленные по одному.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">7</div>
+    <div class="step-body">
+      <strong>Очистите кэш-раздел системы (Cache Partition)</strong>
+      Выключите телефон. Загрузитесь в Recovery Mode (обычно Power + Volume Up, комбинация зависит от модели). Найдите пункт «Wipe cache partition» → подтвердите. Это очищает системный кэш, не затрагивая ваши данные. Актуально после обновлений прошивки.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">8</div>
+    <div class="step-body">
+      <strong>Обновите прошивку и приложения</strong>
+      <code>Настройки → О телефоне → Обновление системы</code>. Производители регулярно выпускают обновления с исправлением зависаний и утечек памяти. Также обновите все приложения через Play Market — устаревшие версии нередко содержат баги.
+    </div>
+  </li>
+</ul>
+
+<div class="info-box info-yellow">
+  <strong>⚠️ Крайняя мера — сброс до заводских настроек.</strong> Перед сбросом сделайте резервную копию: <code>Настройки → Аккаунты → Резервное копирование</code>. Сброс: <code>Настройки → Общее управление → Сброс → Сброс заводских данных</code>. Это гарантированно устраняет программные причины зависаний.
+</div>
+
+<h3>FAQ</h3>
+
+<div class="faq-q">Телефон зависает только при зарядке — в чём причина?</div>
+<p>Вероятно, перегрев. Во время зарядки процессор и аккумулятор греются сильнее. Не используйте телефон активно во время зарядки и не кладите его под подушку. Проверьте зарядный кабель — дешёвые кабели дают нестабильный ток, что вызывает сбои.</p>
+
+<div class="faq-q">Телефон завис на экране загрузки — что делать?</div>
+<p>Принудительно перезагрузите (кнопка питания + громкость вниз, 15 секунд). Если не помогает — загрузитесь в Recovery и очистите cache partition. Если и это не решает — придётся делать сброс через Recovery.</p>
+
+<div class="faq-q">Android зависает раз в неделю — это нормально?</div>
+<p>Редкие одиночные зависания — это нормальная ситуация для любой мобильной ОС. Если зависания происходят чаще 1–2 раз в месяц или становятся регулярными — ищите причину по инструкции выше.</p>
+
+<div class="faq-q">После зависания и перезагрузки потеряются ли данные?</div>
+<p>Нет. Принудительная перезагрузка не удаляет файлы, фото, контакты или приложения. Могут потеряться только несохранённые данные в открытых документах или играх без автосохранения.</p>
+
+<p><strong>Итог.</strong> При острой проблеме — принудительная перезагрузка (Power + Vol-). Для предотвращения — освободите хранилище и найдите проблемное приложение через безопасный режим. Если зависания не прекращаются после всех шагов — сброс до заводских настроек решает 99% программных причин.</p>
+
+<div class="related">
+  <h3>📎 Похожие статьи</h3>
+  <ul>
+    <li><a href="/android-zavisaet-na-ekrane-zagruzki">Android зависает на экране загрузки — как исправить</a></li>
+    <li><a href="/prilozhenie-ostanovleno-android">Ошибка «К сожалению, приложение остановлено» на Android</a></li>
+    <li><a href="/bystro-saditsya-batareja-android">Почему быстро садится батарея Android</a></li>
+  </ul>
+</div>
+</div>
+
+
+<!-- =====================================================
+     СТАТЬЯ 18
+     ===================================================== -->
+<div class="article-block" id="art18">
+<div class="article-num">Статья № 18 · Приложения</div>
+<span class="badge badge-app">Приложения</span>
+
+<div class="seo-box">
+  <strong>Title:</strong> Zoom не работает камера — как исправить на Windows и Android<br>
+  <strong>Description:</strong> Камера в Zoom не работает или показывает чёрный экран? 7 способов исправить на Windows, Mac и Android. Проверка разрешений, драйверов и настроек.<br>
+  <strong>URL:</strong> /zoom-ne-rabotaet-kamera
+</div>
+
+<h2>Zoom не работает камера: 7 способов исправить на любом устройстве</h2>
+<div class="meta">Категория: Приложения · Обновлено: декабрь 2024 · Время чтения: 6 мин</div>
+
+<div class="toc-wrap">
+  <h3>Содержание</h3>
+  <ol>
+    <li>Почему камера не работает в Zoom</li>
+    <li>Решение для Windows</li>
+    <li>Решение для Android и iPhone</li>
+    <li>FAQ</li>
+    <li>Итог</li>
+  </ol>
+</div>
+
+<div class="intro">
+  Зашли на конференцию Zoom, а собеседники видят только ваш аватар — <strong>камера в Zoom не работает</strong>. Или ещё хуже: вместо изображения чёрный экран. Эта проблема встречается как на Windows и Mac, так и на Android и iPhone. В большинстве случаев виновато не железо, а разрешения, конфликт с другим приложением или настройки самого Zoom.
+</div>
+
+<h3>Почему камера не работает в Zoom</h3>
+<ul>
+  <li><strong>Камеру использует другое приложение</strong> — браузер, Skype, Teams</li>
+  <li><strong>Нет разрешения на доступ к камере</strong> в настройках системы</li>
+  <li><strong>Камера выключена в самом Zoom</strong> во время звонка</li>
+  <li><strong>Устаревшие или повреждённые драйверы</strong> веб-камеры (Windows)</li>
+  <li><strong>Брандмауэр или антивирус</strong> блокирует доступ к камере</li>
+  <li><strong>Устаревшая версия Zoom</strong></li>
+  <li><strong>Аппаратная неисправность</strong> камеры</li>
+</ul>
+
+<h3>Решение для Windows: пошаговая инструкция</h3>
+<ul class="steps">
+  <li>
+    <div class="step-n">1</div>
+    <div class="step-body">
+      <strong>Проверьте, включена ли камера в Zoom</strong>
+      Во время звонка посмотрите на значок камеры в нижнем левом углу. Если на нём красная перечёркнутая линия — камера отключена. Нажмите на значок для включения. Казалось бы, очевидно, но это самая частая причина «неработающей» камеры.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">2</div>
+    <div class="step-body">
+      <strong>Закройте все другие приложения с камерой</strong>
+      На Windows только одно приложение может использовать камеру одновременно. Закройте: браузер с открытыми вкладками видеозвонков, Skype, Microsoft Teams, OBS, приложение камеры. Перезапустите Zoom. Эта причина — одна из самых частых.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">3</div>
+    <div class="step-body">
+      <strong>Разрешите Zoom доступ к камере в Windows</strong>
+      <code>Параметры → Конфиденциальность → Камера</code> → убедитесь, что «Разрешить приложениям доступ к камере» включено, и в списке ниже у Zoom стоит «Вкл». Если Zoom не отображается в списке — переустановите его.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">4</div>
+    <div class="step-body">
+      <strong>Выберите нужную камеру в настройках Zoom</strong>
+      В Zoom: <code>Настройки (значок шестерёнки) → Видео → Камера</code>. Из выпадающего списка выберите вашу камеру. Если их несколько — попробуйте каждую. Нажмите «Проверить видео» — должно появиться изображение с камеры.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">5</div>
+    <div class="step-body">
+      <strong>Обновите или переустановите драйвер камеры</strong>
+      <code>Диспетчер устройств → Камеры → [название камеры] → Обновить драйвер</code>. Если не помогло — кликните «Удалить устройство», перезагрузитесь. Windows автоматически переустановит драйвер. Для внешних USB-камер можно скачать драйвер с сайта производителя.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">6</div>
+    <div class="step-body">
+      <strong>Обновите Zoom и переустановите при необходимости</strong>
+      В Zoom нажмите на иконку профиля → «Проверить наличие обновлений». Если камера всё ещё не работает после обновления — удалите Zoom полностью (включая папку <code>%AppData%\Zoom</code>), скачайте свежий установщик с <code>zoom.us</code>.
+    </div>
+  </li>
+</ul>
+
+<h3>Решение для Android и iPhone</h3>
+<ul class="steps">
+  <li>
+    <div class="step-n">7</div>
+    <div class="step-body">
+      <strong>Проверьте разрешения на Android</strong>
+      <code>Настройки → Приложения → Zoom → Разрешения → Камера</code> — установите «Разрешить только при использовании приложения». Перезапустите Zoom. На iPhone: <code>Настройки → Zoom → Камера → включите переключатель</code>.
+    </div>
+  </li>
+</ul>
+
+<p>Дополнительно на мобильных устройствах:</p>
+<ul>
+  <li>Закройте другие приложения, использующие камеру (Instagram, TikTok, FaceTime)</li>
+  <li>Очистите кэш Zoom: <code>Настройки → Приложения → Zoom → Хранилище → Очистить кэш</code></li>
+  <li>Перезагрузите устройство и попробуйте снова</li>
+  <li>Переустановите Zoom из официального магазина</li>
+</ul>
+
+<div class="info-box info-blue">
+  <strong>💡 Проверьте физическую заглушку:</strong> у многих ноутбуков и мониторов есть физическая шторка на камере. Убедитесь, что она открыта. Также некоторые ноутбуки Lenovo и HP имеют аппаратную кнопку отключения камеры — проверьте сочетания клавиш Fn+F6 или аналогичные.
+</div>
+
+<h3>FAQ</h3>
+
+<div class="faq-q">Zoom показывает чёрный экран вместо изображения</div>
+<p>Чёрный экран — чаще всего конфликт с другим приложением или устаревший драйвер. Закройте все другие приложения с камерой, обновите драйвер видеокарты (иногда именно он влияет на рендеринг камеры) и выберите камеру вручную в настройках Zoom.</p>
+
+<div class="faq-q">Камера работает в Windows Camera, но не в Zoom</div>
+<p>Значит, камера исправна. Проблема в самом Zoom. Проверьте разрешения (шаг 3), выберите камеру в настройках Zoom (шаг 4), переустановите приложение.</p>
+
+<div class="faq-q">На ноутбуке камера работает в Chrome, но не в приложении Zoom</div>
+<p>Возможно, браузер «занял» камеру. Закройте все вкладки браузера с видеозвонками и перезапустите Zoom. Если не помогает — перезагрузите ноутбук.</p>
+
+<div class="faq-q">Участники видят меня перевёрнутым или зеркально</div>
+<p>Это не поломка. В Zoom: <code>Настройки → Видео → Зеркально отразить моё видео</code> (для зеркального отображения) и «Повернуть на 90°» если перевёрнуто.</p>
+
+<p><strong>Итог.</strong> Если камера не работает в Zoom — в первую очередь убедитесь, что она включена (значок в Zoom), и закройте все другие приложения, которые могут её использовать. Затем проверьте разрешения в настройках системы. Переустановка Zoom решает проблему в тех случаях, когда другие способы не помогают.</p>
+
+<div class="related">
+  <h3>📎 Похожие статьи</h3>
+  <ul>
+    <li><a href="/ne-rabotaet-mikrofon-zoom-windows">Не работает микрофон в Zoom на Windows</a></li>
+    <li><a href="/ne-rabotaet-kamera-telegram-android">Не работает камера в Telegram на Android</a></li>
+    <li><a href="/whatsapp-ne-otpravlyaet-soobshheniya">WhatsApp не отправляет сообщения — что делать</a></li>
+  </ul>
+</div>
+</div>
+
+
+<!-- =====================================================
+     СТАТЬЯ 19
+     ===================================================== -->
+<div class="article-block" id="art19">
+<div class="article-num">Статья № 19 · Windows</div>
+<span class="badge badge-win">Windows</span>
+
+<div class="seo-box">
+  <strong>Title:</strong> Windows Update застрял на 0% — что делать, как исправить<br>
+  <strong>Description:</strong> Обновление Windows зависло на 0% и не двигается? Пошаговое решение: сброс компонентов, очистка папки обновлений, средство устранения неполадок.<br>
+  <strong>URL:</strong> /windows-update-zastyol-0-procentov
+</div>
+
+<h2>Windows Update застрял на 0%: 8 способов исправить зависшее обновление</h2>
+<div class="meta">Категория: Windows · Обновлено: декабрь 2024 · Время чтения: 7 мин</div>
+
+<div class="toc-wrap">
+  <h3>Содержание</h3>
+  <ol>
+    <li>Почему обновление зависает</li>
+    <li>Сколько ждать перед вмешательством</li>
+    <li>Пошаговое решение</li>
+    <li>Дополнительные способы</li>
+    <li>FAQ</li>
+    <li>Итог</li>
+  </ol>
+</div>
+
+<div class="intro">
+  Запустили Windows Update, прогресс показывает 0% и не двигается ни через 10 минут, ни через час. Или обновление «скачано», но установка не начинается. <strong>Windows Update застрял на 0%</strong> — неприятная, но вполне решаемая ситуация. Почти всегда проблема в повреждённых временных файлах обновлений или в зависшей службе.
+</div>
+
+<h3>Сколько ждать перед вмешательством</h3>
+<p>Прежде чем что-то делать — подождите. Некоторые обновления (особенно крупные — Feature Update) могут долго «висеть» на конкретном проценте. Ориентир: если прогресс не изменился в течение <strong>45–60 минут</strong> и активность диска в Диспетчере задач стремится к нулю — можно вмешаться. Жёсткое прерывание обновления иногда приводит к более серьёзным проблемам.</p>
+
+<h3>Пошаговое решение</h3>
+<ul class="steps">
+  <li>
+    <div class="step-n">1</div>
+    <div class="step-body">
+      <strong>Запустите встроенное средство устранения неполадок</strong>
+      <code>Параметры → Обновление и безопасность → Устранение неполадок → Дополнительные средства → Центр обновления Windows → Запустить</code>. Инструмент автоматически остановит зависшие службы, очистит временные файлы и перезапустит процесс. Это самый простой первый шаг.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">2</div>
+    <div class="step-body">
+      <strong>Перезагрузите компьютер и попробуйте снова</strong>
+      Звучит банально, но помогает. Перезагрузка сбрасывает зависшие службы и освобождает заблокированные файлы. После перезагрузки дайте системе 5–10 минут успокоиться и запустите Windows Update снова.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">3</div>
+    <div class="step-body">
+      <strong>Очистите папку SoftwareDistribution</strong>
+      Здесь хранятся загруженные файлы обновлений. Если они повреждены — обновление зависает. Командная строка от администратора:
+      <pre>net stop wuauserv
+net stop bits
+del /f /s /q C:\Windows\SoftwareDistribution\*
+net start wuauserv
+net start bits</pre>
+      После этого Windows скачает обновления заново с чистого состояния.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">4</div>
+    <div class="step-body">
+      <strong>Перезапустите службы Windows Update вручную</strong>
+      <code>Win+R → services.msc</code>. Найдите и перезапустите («Перезапустить») следующие службы:
+      <ul>
+        <li>Центр обновления Windows (wuauserv)</li>
+        <li>Фоновая интеллектуальная служба передачи (BITS)</li>
+        <li>Криптографические службы (CryptSvc)</li>
+        <li>Установщик Windows (msiserver)</li>
+      </ul>
+    </div>
+  </li>
+  <li>
+    <div class="step-n">5</div>
+    <div class="step-body">
+      <strong>Проверьте свободное место на системном диске</strong>
+      Обновления требуют от 5 до 20 ГБ свободного места в зависимости от типа. Откройте «Проводник» — посмотрите, сколько свободно на диске C:. Если менее 10 ГБ — запустите «Очистку диска» (Win+R → <code>cleanmgr</code>) и освободите место.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">6</div>
+    <div class="step-body">
+      <strong>Отключите VPN и сторонний антивирус</strong>
+      VPN иногда замедляет или блокирует подключение к серверам Microsoft. Сторонний антивирус может блокировать запись файлов обновлений. Временно отключите оба, запустите обновление, после завершения включите обратно.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">7</div>
+    <div class="step-body">
+      <strong>Скачайте и установите обновление вручную</strong>
+      Зайдите на <code>catalog.update.microsoft.com</code>. Найдите нужное обновление по его номеру (вида KB + цифры, он виден в Windows Update). Скачайте и запустите вручную — этот метод обходит зависшие службы обновления.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">8</div>
+    <div class="step-body">
+      <strong>Восстановите образ Windows через DISM</strong>
+      Командная строка от администратора:
+      <pre>DISM /Online /Cleanup-Image /CheckHealth
+DISM /Online /Cleanup-Image /ScanHealth
+DISM /Online /Cleanup-Image /RestoreHealth</pre>
+      Затем: <code>sfc /scannow</code>. Перезагрузитесь. Повреждённый образ системы — одна из причин, по которой обновления зависают.
+    </div>
+  </li>
+</ul>
+
+<h3>FAQ</h3>
+
+<div class="faq-q">Можно ли выключить компьютер, если обновление зависло?</div>
+<p>Если обновление ещё скачивается (фаза загрузки) — да, можно. Если уже началась установка (особенно этап «Настройка компонентов Windows») — нельзя. Прерывание установки может привести к повреждению системы. Подождите хотя бы 1–2 часа.</p>
+
+<div class="faq-q">Windows Update зависает после каждого перезапуска — что делать?</div>
+<p>Скорее всего, повреждён системный образ или база данных обновлений. Выполните полную последовательность: DISM → sfc → очистка SoftwareDistribution. Если не помогает — сбросьте компоненты Update (шаги 3 и 4).</p>
+
+<div class="faq-q">Можно ли вообще отключить автообновление Windows?</div>
+<p>Да, временно. <code>Win+R → services.msc → Центр обновления Windows → Тип запуска: Отключена</code>. Но делать это постоянно не рекомендуется — обновления безопасности важны. Лучше перенести установку на удобное время через «Активные часы» в настройках обновления.</p>
+
+<div class="faq-q">После очистки SoftwareDistribution придётся скачивать обновление заново?</div>
+<p>Да. Папка содержит загруженные файлы, и их удаление заставляет систему скачать обновление с нуля. Это нормально и безопасно.</p>
+
+<p><strong>Итог.</strong> Windows Update завис — сначала запустите встроенное средство устранения неполадок и перезагрузите компьютер. Если не помогло — очистите папку SoftwareDistribution и перезапустите службы вручную. В упорных случаях помогает ручная установка обновления с catalog.update.microsoft.com.</p>
+
+<div class="related">
+  <h3>📎 Похожие статьи</h3>
+  <ul>
+    <li><a href="/oshibka-0x80070005-windows">Ошибка 0x80070005 — отказано в доступе при обновлении</a></li>
+    <li><a href="/oshibka-0x80004005-windows">Как исправить ошибку 0x80004005 в Windows</a></li>
+    <li><a href="/disk-zagruzhen-100-windows-10">Диск загружен на 100% в Windows 10</a></li>
+  </ul>
+</div>
+</div>
+
+
+<!-- =====================================================
+     СТАТЬЯ 20
+     ===================================================== -->
+<div class="article-block" id="art20">
+<div class="article-num">Статья № 20 · Интернет</div>
+<span class="badge badge-net">Интернет</span>
+
+<div class="seo-box">
+  <strong>Title:</strong> ERR_CONNECTION_REFUSED в Chrome — что это и как исправить<br>
+  <strong>Description:</strong> Браузер Chrome показывает ошибку ERR_CONNECTION_REFUSED? Разбираем причины и даём 7 способов исправить на Windows и Android.<br>
+  <strong>URL:</strong> /err-connection-refused
+</div>
+
+<h2>ERR_CONNECTION_REFUSED: причины и 7 способов исправить в Chrome</h2>
+<div class="meta">Категория: Интернет и сайты · Обновлено: декабрь 2024 · Время чтения: 5 мин</div>
+
+<div class="toc-wrap">
+  <h3>Содержание</h3>
+  <ol>
+    <li>Что означает ERR_CONNECTION_REFUSED</li>
+    <li>Причины ошибки</li>
+    <li>Пошаговое решение</li>
+    <li>FAQ</li>
+    <li>Итог</li>
+  </ol>
+</div>
+
+<div class="intro">
+  Chrome выдаёт <strong>ERR_CONNECTION_REFUSED</strong> — «Сайт не принимает соединения». Это принципиально другая ошибка, чем ERR_NAME_NOT_RESOLVED. DNS-имя разрешилось успешно (сайт найден), но сервер отверг подключение. Либо сервер выключен, либо брандмауэр блокирует соединение — на стороне сервера или на вашей.
+</div>
+
+<h3>Чем ERR_CONNECTION_REFUSED отличается от других ошибок</h3>
+<table>
+  <tr><th>Ошибка</th><th>Что означает</th></tr>
+  <tr><td>ERR_NAME_NOT_RESOLVED</td><td>DNS не нашёл IP-адрес сайта</td></tr>
+  <tr><td>ERR_CONNECTION_REFUSED</td><td>IP найден, но сервер отверг подключение</td></tr>
+  <tr><td>ERR_CONNECTION_TIMED_OUT</td><td>Сервер не ответил за отведённое время</td></tr>
+  <tr><td>ERR_INTERNET_DISCONNECTED</td><td>Нет интернет-соединения</td></tr>
+</table>
+
+<h3>Причины ERR_CONNECTION_REFUSED</h3>
+<ul>
+  <li><strong>Сайт не работает</strong> — сервер выключен или перегружен</li>
+  <li><strong>Брандмауэр Windows или роутер</strong> блокирует порт 80/443</li>
+  <li><strong>Антивирус</strong> блокирует соединение</li>
+  <li><strong>VPN или прокси</strong> неправильно настроены</li>
+  <li><strong>Неверные настройки прокси в браузере</strong></li>
+  <li><strong>Повреждённый кэш браузера</strong></li>
+  <li><strong>Сайт заблокирован провайдером</strong></li>
+</ul>
+
+<h3>Пошаговое решение</h3>
+<ul class="steps">
+  <li>
+    <div class="step-n">1</div>
+    <div class="step-body">
+      <strong>Проверьте доступность сайта глобально</strong>
+      Перейдите на <code>2ip.ru/site-availability</code> или <code>downforeveryoneorjustme.com</code> и введите URL. Если сайт недоступен по всему миру — это проблема на стороне сервера. Вам остаётся только ждать восстановления.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">2</div>
+    <div class="step-body">
+      <strong>Очистите кэш и куки браузера</strong>
+      <code>Ctrl+Shift+Delete</code> → «За всё время» → отметьте кэш и куки → «Удалить данные». Также очистите DNS-кэш Chrome: перейдите на <code>chrome://net-internals/#dns</code> → нажмите «Clear host cache».
+    </div>
+  </li>
+  <li>
+    <div class="step-n">3</div>
+    <div class="step-body">
+      <strong>Отключите прокси-сервер</strong>
+      <code>Параметры Windows → Сеть и Интернет → Прокси</code> → убедитесь, что всё выключено. Или в Chrome: <code>Настройки → Дополнительные → Система → Открыть настройки прокси</code> → «Не использовать прокси-сервер». Ошибка ERR_CONNECTION_REFUSED очень часто вызвана неверно настроенным прокси.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">4</div>
+    <div class="step-body">
+      <strong>Отключите VPN</strong>
+      Если используете VPN — отключите и попробуйте открыть сайт напрямую. Часть VPN-серверов блокирует исходящие соединения или не поддерживает нужные порты. Если без VPN работает — смените сервер или провайдера VPN.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">5</div>
+    <div class="step-body">
+      <strong>Проверьте брандмауэр Windows</strong>
+      <code>Панель управления → Брандмауэр Windows Defender → Включение и отключение</code>. Временно отключите для частной сети и проверьте сайт. Если открылся — добавьте Chrome в исключения вместо постоянного отключения защиты: <code>Разрешить работу через брандмауэр → Разрешить другое приложение → Chrome</code>.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">6</div>
+    <div class="step-body">
+      <strong>Сбросьте сетевые настройки Windows</strong>
+      Командная строка от администратора:
+      <pre>netsh winsock reset
+netsh int ip reset
+ipconfig /flushdns</pre>
+      Перезагрузитесь. Это сбрасывает стек TCP/IP и Winsock до заводского состояния.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">7</div>
+    <div class="step-body">
+      <strong>Попробуйте другой браузер или устройство</strong>
+      Откройте сайт в Firefox или Edge. Если там работает — проблема конкретно в Chrome. Сбросьте настройки Chrome: <code>Настройки → Дополнительные → Сбросить настройки → Восстановить исходные настройки по умолчанию</code>.
+    </div>
+  </li>
+</ul>
+
+<h3>FAQ</h3>
+
+<div class="faq-q">ERR_CONNECTION_REFUSED только на одном сайте</div>
+<p>Если ошибка только на одном конкретном сайте и он недоступен глобально — это проблема на стороне сервера. Если другие видят сайт нормально — проверьте файл hosts (<code>C:\Windows\System32\drivers\etc\hosts</code>), возможно сайт там заблокирован.</p>
+
+<div class="faq-q">Ошибка на localhost или 127.0.0.1</div>
+<p>Если ERR_CONNECTION_REFUSED на localhost — не запущен локальный веб-сервер (Apache, Nginx, Node.js). Убедитесь, что сервер запущен и слушает нужный порт. Для Apache: <code>httpd -k start</code>, для Nginx: <code>nginx</code>.</p>
+
+<div class="faq-q">ERR_CONNECTION_REFUSED на Android</div>
+<p>На Android: включите/выключите режим полёта, очистите кэш Chrome, проверьте, не включён ли VPN. Дополнительно в настройках Wi-Fi убедитесь, что не прописан прокси-сервер.</p>
+
+<div class="faq-q">Как понять — проблема у меня или у сайта?</div>
+<p>Используйте <code>2ip.ru/site-availability</code> — сервис проверяет доступность из нескольких точек России и мира. Если сайт недоступен везде — проблема у сайта. Если доступен везде кроме вас — проблема у вас.</p>
+
+<p><strong>Итог.</strong> ERR_CONNECTION_REFUSED решается так: проверьте доступность сайта глобально, отключите прокси и VPN, сбросьте сетевые настройки. Если ошибка на всех сайтах — проблема локальная (брандмауэр, сети). Если только на одном — либо сайт лежит, либо он заблокирован в файле hosts.</p>
+
+<div class="related">
+  <h3>📎 Похожие статьи</h3>
+  <ul>
+    <li><a href="/err-name-not-resolved">ERR_NAME_NOT_RESOLVED — что делать в Chrome</a></li>
+    <li><a href="/ne-otkryvayutsya-sayty-pri-rabochem-internete">Не открываются сайты при работающем интернете</a></li>
+    <li><a href="/oshibka-503-service-unavailable">Ошибка 503 Service Unavailable — что делать</a></li>
+  </ul>
+</div>
+</div>
+
+
+<!-- =====================================================
+     СТАТЬЯ 21
+     ===================================================== -->
+<div class="article-block" id="art21">
+<div class="article-num">Статья № 21 · Android</div>
+<span class="badge badge-and">Android</span>
+
+<div class="seo-box">
+  <strong>Title:</strong> Android не заряжается — причины и что делать<br>
+  <strong>Description:</strong> Телефон на Android не заряжается или заряжается очень медленно? Проверяем кабель, порт, настройки и аккумулятор. 7 способов решить проблему.<br>
+  <strong>URL:</strong> /android-ne-zaryazhaetsya
+</div>
+
+<h2>Android не заряжается: 7 причин и способов исправить</h2>
+<div class="meta">Категория: Android · Обновлено: декабрь 2024 · Время чтения: 6 мин</div>
+
+<div class="toc-wrap">
+  <h3>Содержание</h3>
+  <ol>
+    <li>Как понять, в чём проблема</li>
+    <li>Аппаратные причины</li>
+    <li>Программные причины</li>
+    <li>Пошаговое решение</li>
+    <li>FAQ</li>
+    <li>Итог</li>
+  </ol>
+</div>
+
+<div class="intro">
+  Подключили зарядку — а процент не растёт или растёт на 1% за 10 минут. Или телефон вообще не реагирует на зарядное устройство. <strong>Android не заряжается</strong> — проблема, которая пугает сильнее, чем зависание приложения. Хорошая новость: в половине случаев причина банальна — грязный разъём или неисправный кабель.
+</div>
+
+<h3>Диагностика: сначала определите симптом</h3>
+<table>
+  <tr><th>Симптом</th><th>Вероятная причина</th></tr>
+  <tr><td>Телефон не реагирует на зарядку вообще</td><td>Кабель, адаптер, разъём или мёртвый аккумулятор</td></tr>
+  <tr><td>Заряжается очень медленно (1–5% в час)</td><td>Слабый адаптер, USB вместо быстрой зарядки, фоновые процессы</td></tr>
+  <tr><td>Заряжает только в определённом положении</td><td>Повреждён кабель или разъём</td></tr>
+  <tr><td>Показывает «Заряжается», но % не растёт</td><td>Программный сбой или изношенный аккумулятор</td></tr>
+  <tr><td>Нагревается при зарядке сильнее обычного</td><td>Неоригинальный адаптер или проблема с батареей</td></tr>
+</table>
+
+<h3>Пошаговое решение</h3>
+<ul class="steps">
+  <li>
+    <div class="step-n">1</div>
+    <div class="step-body">
+      <strong>Попробуйте другой кабель и адаптер</strong>
+      Это первый и самый важный шаг. Кабели USB-C и micro-USB изнашиваются быстро — особенно в месте изгиба у разъёма. Попробуйте заведомо рабочий кабель от другого устройства. Если с другим кабелем зарядка пошла — проблема была в кабеле.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">2</div>
+    <div class="step-body">
+      <strong>Почистите разъём зарядки</strong>
+      Разъём USB-C легко забивается пылью и ворсом из кармана. Выключите телефон. Аккуратно очистите разъём деревянной зубочисткой или баллончиком со сжатым воздухом. Не используйте металлические предметы — они царапают контакты. После чистки попробуйте зарядку.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">3</div>
+    <div class="step-body">
+      <strong>Перезагрузите телефон во время зарядки</strong>
+      Подключите зарядку → перезагрузите телефон прямо во время зарядки. Иногда программный сбой блокирует процесс зарядки, и перезагрузка его сбрасывает. Проверьте, начал ли расти процент после перезагрузки.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">4</div>
+    <div class="step-body">
+      <strong>Зарядите телефон в выключенном состоянии</strong>
+      Выключите телефон полностью и подключите зарядку. Если заряжается в выключенном виде, но не в рабочем — причина в программе или приложении, которое потребляет столько энергии, что зарядка не успевает пополнять аккумулятор. Найдите «пожирателя» через статистику батареи.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">5</div>
+    <div class="step-body">
+      <strong>Проверьте, не включён ли USB-режим передачи данных</strong>
+      Когда телефон подключён к компьютеру через USB, зарядка идёт значительно медленнее (ток 500 мА вместо 2–5 А от адаптера). Используйте зарядку от сетевого адаптера, а не от USB-порта компьютера. Ток от ПК просто слишком мал для нормальной зарядки.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">6</div>
+    <div class="step-body">
+      <strong>Сбросьте настройки аккумулятора</strong>
+      На некоторых телефонах есть возможность «откалибровать» батарею. Разрядите телефон до 0% (до автовыключения), затем зарядите до 100% без перерыва, не используя телефон. Это помогает при ситуации «показывает 20%, но работает ещё 4 часа» или «показывает 80%, вдруг выключается».
+    </div>
+  </li>
+  <li>
+    <div class="step-n">7</div>
+    <div class="step-body">
+      <strong>Обновите прошивку телефона</strong>
+      <code>Настройки → О телефоне → Обновление системы</code>. Проблемы с зарядкой иногда связаны с багами прошивки — особенно после обновления Android. Производители выпускают патчи с исправлениями алгоритмов управления питанием.
+    </div>
+  </li>
+</ul>
+
+<div class="info-box info-yellow">
+  <strong>⚠️ Когда нужен сервисный центр:</strong> если после всех шагов телефон всё равно не заряжается — скорее всего, неисправен разъём зарядки (требует пайки) или аккумулятор (требует замены). Самостоятельная замена аккумулятора возможна, но требует аккуратности и специальных инструментов.
+</div>
+
+<h3>FAQ</h3>
+
+<div class="faq-q">Телефон показывает значок зарядки, но заряд не растёт</div>
+<p>Это означает, что зарядное устройство подключено, но тока недостаточно для зарядки — он весь уходит на питание работающего телефона. Попробуйте зарядить в выключенном состоянии (шаг 4) или используйте более мощный адаптер (минимум 10 Вт).</p>
+
+<div class="faq-q">Почему оригинальная зарядка перестала работать?</div>
+<p>Оригинальные зарядные устройства тоже ломаются — особенно кабели. Со временем изнашиваются контакты внутри разъёма. Попробуйте другой кабель — если заработало, проблема в кабеле, а не в адаптере.</p>
+
+<div class="faq-q">Безопасно ли заряжать телефон от повербанка каждый день?</div>
+<p>Да, если повербанк качественный с защитой от перезаряда. Дешёвые повербанки без защитных схем могут давать нестабильный ток, что вредит аккумулятору при частом использовании.</p>
+
+<div class="faq-q">Телефон завис с включённой зарядкой и не реагирует на кнопки</div>
+<p>Принудительная перезагрузка: зажмите кнопку питания + уменьшение громкости на 15 секунд. После перезагрузки проверьте, продолжается ли зарядка нормально.</p>
+
+<p><strong>Итог.</strong> Если Android не заряжается — сначала проверьте кабель и почистите разъём. Эти два шага решают половину всех случаев. Если телефон заряжается в выключенном состоянии, но не в рабочем — проблема в «прожорливом» приложении. Если не заряжается вообще ни в каком виде — нужна диагностика в сервисе.</p>
+
+<div class="related">
+  <h3>📎 Похожие статьи</h3>
+  <ul>
+    <li><a href="/bystro-saditsya-batareja-android">Почему быстро садится батарея Android</a></li>
+    <li><a href="/pochemu-greyetsya-telefon-android">Почему греется телефон Android</a></li>
+    <li><a href="/telefon-android-zavisaet">Телефон Android зависает и не реагирует</a></li>
+  </ul>
+</div>
+</div>
+
+
+<!-- =====================================================
+     СТАТЬЯ 22
+     ===================================================== -->
+<div class="article-block" id="art22">
+<div class="article-num">Статья № 22 · Приложения</div>
+<span class="badge badge-app">Приложения</span>
+
+<div class="seo-box">
+  <strong>Title:</strong> ВКонтакте не открывается — что делать на телефоне и компьютере<br>
+  <strong>Description:</strong> ВКонтакте не работает или не загружается? Проверяем статус серверов, очищаем кэш и решаем проблему за 5 минут на Android, iPhone и Windows.<br>
+  <strong>URL:</strong> /vkontakte-ne-otkryvaetsya
+</div>
+
+<h2>ВКонтакте не открывается: 7 способов исправить на любом устройстве</h2>
+<div class="meta">Категория: Приложения · Обновлено: декабрь 2024 · Время чтения: 5 мин</div>
+
+<div class="toc-wrap">
+  <h3>Содержание</h3>
+  <ol>
+    <li>Почему ВКонтакте не работает</li>
+    <li>Пошаговое решение</li>
+    <li>Решение через браузер</li>
+    <li>FAQ</li>
+    <li>Итог</li>
+  </ol>
+</div>
+
+<div class="intro">
+  Открываете приложение ВКонтакте — и вместо ленты крутится колёсико загрузки, или приложение вылетает сразу после запуска. Или в браузере сайт <code>vk.com</code> не загружается. <strong>ВКонтакте не открывается</strong> — проблема, которая встречается регулярно и решается, как правило, за несколько минут.
+</div>
+
+<h3>Почему ВКонтакте не работает</h3>
+<ul>
+  <li><strong>Сбой на серверах ВКонтакте</strong> — случается при пиковой нагрузке</li>
+  <li><strong>Нет интернета или слабый сигнал</strong></li>
+  <li><strong>Устаревшая версия приложения</strong></li>
+  <li><strong>Повреждённый кэш приложения</strong></li>
+  <li><strong>Блокировка по IP или DNS</strong> — в отдельных регионах или сетях</li>
+  <li><strong>Проблема с аккаунтом</strong> — блокировка или подозрительная активность</li>
+  <li><strong>Переполненный кэш браузера</strong> — при работе через веб</li>
+</ul>
+
+<h3>Пошаговое решение</h3>
+<ul class="steps">
+  <li>
+    <div class="step-n">1</div>
+    <div class="step-body">
+      <strong>Проверьте статус серверов ВКонтакте</strong>
+      Зайдите на <code>downdetector.ru/status/vk</code> или поищите «ВКонтакте не работает» в Яндексе. Если там волна жалоб — это массовый сбой. Подождите 15–30 минут и попробуйте снова. При глобальном сбое никакие локальные действия не помогут.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">2</div>
+    <div class="step-body">
+      <strong>Проверьте интернет-соединение</strong>
+      Откройте любой другой сайт или приложение. Если не работает ничего — проблема в интернете. Перезагрузите роутер или переключитесь между Wi-Fi и мобильным интернетом.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">3</div>
+    <div class="step-body">
+      <strong>Обновите приложение ВКонтакте</strong>
+      Google Play / App Store → найдите «ВКонтакте» → «Обновить». Старые версии приложения могут не поддерживать новый API и перестать работать. Это особенно актуально, если приложение не обновлялось несколько месяцев.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">4</div>
+    <div class="step-body">
+      <strong>Очистите кэш приложения</strong>
+      <code>Настройки → Приложения → ВКонтакте → Хранилище → Очистить кэш</code>. Кэш приложения ВКонтакте может разрастаться до нескольких гигабайт. Его очистка безопасна — переписка и фото хранятся на серверах.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">5</div>
+    <div class="step-body">
+      <strong>Переустановите приложение</strong>
+      Удалите ВКонтакте → перезагрузите телефон → установите заново из магазина. Переустановка устраняет повреждённые файлы, которые мешают запуску. Войдите в аккаунт — все данные восстановятся с серверов.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">6</div>
+    <div class="step-body">
+      <strong>Смените DNS или используйте VPN</strong>
+      Если ВКонтакте заблокирован в вашей сети (корпоративная сеть, учебное заведение): смените DNS на <code>8.8.8.8</code> или используйте VPN. На Android: <code>Настройки → Сеть → Частный DNS → dns.google</code>.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">7</div>
+    <div class="step-body">
+      <strong>Проверьте аккаунт через браузер</strong>
+      Зайдите на <code>vk.com</code> через браузер телефона. Если сайт открывается, а приложение нет — проблема в приложении (переустановите). Если сайт показывает сообщение о блокировке аккаунта — нужно восстановить доступ через форму на сайте.
+    </div>
+  </li>
+</ul>
+
+<h3>Если ВКонтакте не работает в браузере на компьютере</h3>
+<p>Очистите кэш браузера (<code>Ctrl+Shift+Delete</code>), попробуйте режим инкогнито (<code>Ctrl+Shift+N</code>). Если в инкогнито работает — виновато расширение браузера. Отключайте расширения по одному. Дополнительно: сбросьте DNS-кэш Windows (<code>ipconfig /flushdns</code> в командной строке).</p>
+
+<h3>FAQ</h3>
+
+<div class="faq-q">ВКонтакте работает через браузер, но не через приложение — почему?</div>
+<p>Приложение и веб-версия используют разные механизмы авторизации и API. Если веб работает, а приложение — нет, попробуйте выйти из аккаунта в приложении и войти снова. Если не помогает — переустановите приложение.</p>
+
+<div class="faq-q">ВКонтакте не загружает фотографии и видео</div>
+<p>Проблема с медиасервером ВКонтакте или с вашим интернетом. Проверьте скорость соединения. Попробуйте зайти в настройки ВКонтакте и снизить качество видео для мобильного интернета.</p>
+
+<div class="faq-q">Приложение ВКонтакте вылетает при открытии конкретного чата</div>
+<p>В чате, вероятно, есть повреждённое медиасообщение или очень длинная история переписки. Очистите кэш приложения — это должно помочь. Если нет — переустановите приложение.</p>
+
+<div class="faq-q">Заблокировали аккаунт ВКонтакте — как разблокировать?</div>
+<p>Зайдите на <code>vk.com</code> в браузере. ВКонтакте предложит пройти верификацию по номеру телефона или обратиться в поддержку. Форма обращения: <code>vk.com/support</code>.</p>
+
+<p><strong>Итог.</strong> ВКонтакте не открывается — сначала проверьте статус серверов на downdetector.ru. Если серверы работают — очистите кэш приложения и обновите его. Если помогает только веб-версия — переустановите мобильное приложение.</p>
+
+<div class="related">
+  <h3>📎 Похожие статьи</h3>
+  <ul>
+    <li><a href="/telegram-ne-rabotaet">Telegram не работает — как исправить</a></li>
+    <li><a href="/whatsapp-ne-otpravlyaet-soobshheniya">WhatsApp не отправляет сообщения</a></li>
+    <li><a href="/ne-otkryvayutsya-sayty-pri-rabochem-internete">Не открываются сайты при работающем интернете</a></li>
+  </ul>
+</div>
+</div>
+
+
+<!-- =====================================================
+     СТАТЬЯ 23
+     ===================================================== -->
+<div class="article-block" id="art23">
+<div class="article-num">Статья № 23 · Windows</div>
+<span class="badge badge-win">Windows</span>
+
+<div class="seo-box">
+  <strong>Title:</strong> Windows 10 не запускается — чёрный экран после загрузки, как исправить<br>
+  <strong>Description:</strong> Windows 10 показывает чёрный экран после включения? Пошаговое решение: безопасный режим, восстановление запуска, отключение быстрого запуска.<br>
+  <strong>URL:</strong> /windows-10-chyornyy-ekran-pri-zagruzke
+</div>
+
+<h2>Windows 10 не запускается — чёрный экран: 8 способов исправить</h2>
+<div class="meta">Категория: Windows · Обновлено: декабрь 2024 · Время чтения: 8 мин</div>
+
+<div class="toc-wrap">
+  <h3>Содержание</h3>
+  <ol>
+    <li>Виды чёрного экрана — до и после логина</li>
+    <li>Причины</li>
+    <li>Пошаговое решение</li>
+    <li>Восстановление через среду WinRE</li>
+    <li>FAQ</li>
+    <li>Итог</li>
+  </ol>
+</div>
+
+<div class="intro">
+  Включаете компьютер — загрузчик Windows запускается, проходит логотип, и вместо рабочего стола появляется <strong>чёрный экран</strong>. Иногда с курсором мыши, иногда без. Это одна из самых неприятных ошибок Windows 10 — система не упала с кодом ошибки, а просто «исчезла». Причин много, но большинство решаются без переустановки системы.
+</div>
+
+<h3>Два типа чёрного экрана — диагностируйте сначала</h3>
+<p><strong>Чёрный экран ДО экрана входа</strong> — проблема с загрузчиком, драйвером видеокарты или физическим подключением монитора.</p>
+<p><strong>Чёрный экран ПОСЛЕ входа в аккаунт</strong> — зависший процесс explorer.exe, проблемный драйвер или вредоносное ПО.</p>
+
+<h3>Причины чёрного экрана</h3>
+<ul>
+  <li><strong>Зависший процесс explorer.exe</strong> — оболочка Windows не запустилась</li>
+  <li><strong>Проблемный драйвер видеокарты</strong> — особенно после обновлений</li>
+  <li><strong>Быстрый запуск Windows</strong> — конфликт при «гибернации»</li>
+  <li><strong>Повреждённые системные файлы</strong> после сбоя обновления</li>
+  <li><strong>Физическая проблема</strong> — кабель монитора, разъём GPU</li>
+  <li><strong>Подключение второго монитора</strong> — сигнал уходит на другой дисплей</li>
+  <li><strong>Вирус или вредоносная программа</strong></li>
+</ul>
+
+<h3>Пошаговое решение</h3>
+<ul class="steps">
+  <li>
+    <div class="step-n">1</div>
+    <div class="step-body">
+      <strong>Проверьте физическое подключение</strong>
+      Отсоедините и подключите заново кабель монитора. Попробуйте другой порт на видеокарте (если есть несколько HDMI/DisplayPort). Попробуйте другой кабель. Если используете дискретную видеокарту — убедитесь, что монитор подключён к ней, а не к встроенной графике материнской платы.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">2</div>
+    <div class="step-body">
+      <strong>Принудительно перезапустите explorer.exe</strong>
+      Если чёрный экран появился после входа в аккаунт: нажмите <code>Ctrl+Alt+Delete</code> → «Диспетчер задач» → «Файл» → «Запустить новую задачу» → введите <code>explorer.exe</code> → OK. Рабочий стол должен появиться.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">3</div>
+    <div class="step-body">
+      <strong>Отключите быстрый запуск</strong>
+      Быстрый запуск (Fast Startup) сохраняет состояние ядра в файл и может конфликтовать с драйверами. Загрузитесь в безопасном режиме (F8 при запуске или через среду восстановления). Затем: <code>Панель управления → Электропитание → Действия кнопок питания → Отключить быстрый запуск</code>.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">4</div>
+    <div class="step-body">
+      <strong>Загрузитесь в безопасном режиме</strong>
+      При включении нажимайте F8 (или Shift+F8). Если не срабатывает — прервите загрузку 3 раза (жёсткое выключение в момент загрузки), Windows автоматически предложит «Восстановление». Выберите: <code>Устранение неполадок → Дополнительные параметры → Параметры загрузки → Перезагрузить → F4 (Безопасный режим)</code>.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">5</div>
+    <div class="step-body">
+      <strong>В безопасном режиме — обновите или откатите драйвер видеокарты</strong>
+      <code>Диспетчер устройств → Видеоадаптеры → [ваша видеокарта] → Свойства → Драйвер</code>. Нажмите «Откатить» (если доступно) или «Удалить» и перезагрузитесь — Windows установит базовый драйвер. Затем установите свежий драйвер с сайта NVIDIA / AMD / Intel.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">6</div>
+    <div class="step-body">
+      <strong>Откатите последнее обновление Windows</strong>
+      В безопасном режиме: <code>Параметры → Центр обновления Windows → Просмотр журнала → Удалить обновления</code>. Удалите последнее накопительное обновление (самое свежее в списке). Чёрный экран после обновлений — частая проблема.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">7</div>
+    <div class="step-body">
+      <strong>Проверьте систему на вирусы в безопасном режиме</strong>
+      В безопасном режиме запустите проверку антивирусом. Некоторые вирусы блокируют запуск explorer.exe и вызывают чёрный экран. Используйте утилиту Dr.Web CureIt! — её можно скачать с другого устройства и запустить с USB-флешки.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">8</div>
+    <div class="step-body">
+      <strong>Используйте функцию «Восстановление при загрузке»</strong>
+      Загрузитесь с установочной USB-флешки Windows 10 → «Восстановить компьютер» → «Устранение неполадок» → «Восстановление при загрузке». Инструмент автоматически сканирует и восстанавливает загрузочные записи и системные файлы.
+    </div>
+  </li>
+</ul>
+
+<h3>FAQ</h3>
+
+<div class="faq-q">Чёрный экран с курсором — что это означает?</div>
+<p>Курсор на чёрном экране означает, что система загрузилась, но интерфейс не запустился. Попробуйте шаг 2 — запустите explorer.exe через Диспетчер задач. Это самая частая причина именно этого симптома.</p>
+
+<div class="faq-q">Чёрный экран только на одном мониторе из двух</div>
+<p>Нажмите <code>Win+P</code> — откроется меню выбора режима дисплея (даже на «слепом» экране). Нажимайте стрелку вниз и Enter для смены режима. Или отключите второй монитор и перезагрузитесь.</p>
+
+<div class="faq-q">После установки обновления Windows — чёрный экран навсегда</div>
+<p>Загрузитесь с USB-флешки Windows → Восстановление → Удалите последнее обновление. Если не помогает — используйте «Восстановление при загрузке» или откат системы через точку восстановления.</p>
+
+<div class="faq-q">Безопасный режим тоже показывает чёрный экран</div>
+<p>Это серьёзная ситуация — возможно повреждение системных файлов или аппаратная проблема. Загрузитесь с установочной флешки → используйте восстановление. Если и это не помогает — переустановка Windows с сохранением файлов.</p>
+
+<p><strong>Итог.</strong> Чёрный экран в Windows 10 чаще всего решается через безопасный режим: откат драйвера видеокарты или удаление проблемного обновления. Если курсор виден — запустите explorer.exe через Диспетчер задач. Создание загрузочной USB-флешки Windows — хорошая страховка на такие случаи.</p>
+
+<div class="related">
+  <h3>📎 Похожие статьи</h3>
+  <ul>
+    <li><a href="/bsod-siniy-ekran-smerti-windows">Синий экран смерти BSOD — причины и решение</a></li>
+    <li><a href="/windows-10-zavisaet-pri-zagruzke">Windows 10 зависает при загрузке — что делать</a></li>
+    <li><a href="/oshibka-bootmgr-is-missing">Ошибка bootmgr is missing — как восстановить загрузчик</a></li>
+  </ul>
+</div>
+</div>
+
+
+<!-- =====================================================
+     СТАТЬЯ 24
+     ===================================================== -->
+<div class="article-block" id="art24">
+<div class="article-num">Статья № 24 · Интернет</div>
+<span class="badge badge-net">Интернет</span>
+
+<div class="seo-box">
+  <strong>Title:</strong> Ошибка 403 Forbidden — что это и что делать пользователю<br>
+  <strong>Description:</strong> Браузер показывает ошибку 403 Forbidden? Разбираем разницу с 404, причины и что делать пользователю и владельцу сайта для решения проблемы.<br>
+  <strong>URL:</strong> /oshibka-403-forbidden
+</div>
+
+<h2>Ошибка 403 Forbidden: что это такое и как исправить</h2>
+<div class="meta">Категория: Интернет и сайты · Обновлено: декабрь 2024 · Время чтения: 5 мин</div>
+
+<div class="toc-wrap">
+  <h3>Содержание</h3>
+  <ol>
+    <li>Что означает код 403</li>
+    <li>Чем 403 отличается от 404 и 401</li>
+    <li>Причины ошибки</li>
+    <li>Что делать пользователю</li>
+    <li>Что делать владельцу сайта</li>
+    <li>FAQ</li>
+    <li>Итог</li>
+  </ol>
+</div>
+
+<div class="intro">
+  Открываете страницу — и вместо содержимого видите лаконичное <strong>«403 Forbidden»</strong> или «Доступ запрещён». Сервер нашёл страницу (в отличие от 404), но отказывается её показать. Иногда это намеренная защита, иногда — ошибка конфигурации. Разберём, в каком случае что делать.
+</div>
+
+<h3>Что означает HTTP-код 403</h3>
+<p>Код 403 (Forbidden) — «Запрещено». Сервер понял запрос, нашёл ресурс, но отказывается его предоставить. Это может быть осознанная политика безопасности (закрытый раздел) или случайная ошибка конфигурации (неверные права доступа к файлу).</p>
+
+<h3>Отличия от других кодов ошибок</h3>
+<table>
+  <tr><th>Код</th><th>Значение</th><th>Типичная причина</th></tr>
+  <tr><td>401</td><td>Не авторизован</td><td>Требуется логин/пароль</td></tr>
+  <tr><td>403</td><td>Запрещено</td><td>Прав нет даже при авторизации</td></tr>
+  <tr><td>404</td><td>Не найдено</td><td>Страницы не существует</td></tr>
+  <tr><td>503</td><td>Нет доступа</td><td>Сервер перегружен</td></tr>
+</table>
+
+<h3>Причины ошибки 403 Forbidden</h3>
+<p><strong>Для пользователя:</strong></p>
+<ul>
+  <li>Страница доступна только авторизованным пользователям</li>
+  <li>Ваш IP заблокирован администратором (после подозрительной активности)</li>
+  <li>Истёк сеанс авторизации — нужно войти снова</li>
+  <li>Географическая блокировка — контент недоступен в вашей стране</li>
+</ul>
+<p><strong>Для владельца сайта:</strong></p>
+<ul>
+  <li>Неверные права доступа к файлам и папкам (chmod)</li>
+  <li>Отсутствие файла index.html/index.php в корневой папке</li>
+  <li>Ошибка в правилах .htaccess или nginx.conf</li>
+  <li>Отключена опция directory listing</li>
+</ul>
+
+<h3>Что делать пользователю: 5 шагов</h3>
+<ul class="steps">
+  <li>
+    <div class="step-n">1</div>
+    <div class="step-body">
+      <strong>Убедитесь, что это не намеренная блокировка</strong>
+      Некоторые страницы действительно закрыты для всех или требуют регистрации. Проверьте: нет ли кнопки «Войти» или «Зарегистрироваться» на странице ошибки. Возможно, нужно авторизоваться.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">2</div>
+    <div class="step-body">
+      <strong>Очистите кэш и куки браузера</strong>
+      <code>Ctrl+Shift+Delete</code> → удалите кэш и файлы cookie → перезагрузите страницу. Устаревшие куки авторизации могут вызывать ошибку 403 при попытке обратиться к защищённому разделу.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">3</div>
+    <div class="step-body">
+      <strong>Попробуйте другой браузер или режим инкогнито</strong>
+      Откройте страницу в режиме инкогнито (<code>Ctrl+Shift+N</code>) — это отключает расширения и использует чистые куки. Если в инкогнито работает — виновато расширение или куки.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">4</div>
+    <div class="step-body">
+      <strong>Попробуйте другой IP или VPN</strong>
+      Если ваш IP заблокирован — попробуйте зайти через VPN или с другого устройства (например, с телефона через мобильный интернет). Если через VPN работает — ваш IP в чёрном списке сайта.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">5</div>
+    <div class="step-body">
+      <strong>Свяжитесь с администратором сайта</strong>
+      Если вы уверены, что должны иметь доступ — напишите администратору через контактную форму или email. Опишите ситуацию и укажите, к какой странице пытаетесь получить доступ. Возможно, ваш IP случайно попал в блок-лист.
+    </div>
+  </li>
+</ul>
+
+<h3>Что делать владельцу сайта</h3>
+<p><strong>Проверьте права доступа к файлам (chmod):</strong> для файлов должно быть 644, для папок — 755. Исправьте через FTP-клиент или хостинг-панель. Рекурсивная установка через SSH:</p>
+<pre>find /var/www/site -type f -exec chmod 644 {} \;
+find /var/www/site -type d -exec chmod 755 {} \;</pre>
+<p><strong>Проверьте .htaccess:</strong> ошибка в правилах <code>.htaccess</code> — частая причина 403. Временно переименуйте файл в <code>.htaccess.bak</code> и проверьте, исчезла ли ошибка.</p>
+<p><strong>Убедитесь, что есть файл index:</strong> если в папке нет <code>index.html</code> или <code>index.php</code>, а listing отключён — сервер вернёт 403 вместо списка файлов.</p>
+
+<h3>FAQ</h3>
+
+<div class="faq-q">403 или 404 — что хуже для SEO?</div>
+<p>По-разному. Постоянная 403 говорит поисковику: «Страница есть, но ты не можешь её видеть» — это хуже, чем 404 (страницы нет). Если страница должна быть доступна роботам — срочно исправляйте права доступа.</p>
+
+<div class="faq-q">403 Forbidden на изображениях сайта — что это?</div>
+<p>Сайт настроил защиту от хотлинкинга (использования его изображений на других сайтах). Если вы видите это при просмотре изображения по прямой ссылке — это нормально. Открывайте страницу целиком.</p>
+
+<div class="faq-q">Как узнать, заблокирован ли именно мой IP?</div>
+<p>Откройте сайт через VPN или с другого устройства с другим IP-адресом. Если с другого IP открывается — заблокирован ваш IP. Свой IP можно узнать на <code>2ip.ru</code>.</p>
+
+<p><strong>Итог.</strong> Ошибка 403 для пользователя — это либо «вход только для своих», либо ваш IP в блок-листе, либо устаревшие куки. Очистите кэш, попробуйте инкогнито. Владельцам сайта нужно проверить права файлов (chmod 644/755) и правила .htaccess.</p>
+
+<div class="related">
+  <h3>📎 Похожие статьи</h3>
+  <ul>
+    <li><a href="/oshibka-404">Ошибка 404 — страница не найдена</a></li>
+    <li><a href="/oshibka-503-service-unavailable">Ошибка 503 Service Unavailable</a></li>
+    <li><a href="/oshibka-ssl-podklyuchenie-ne-zashchishcheno">Ошибка SSL — ваше подключение не защищено</a></li>
+  </ul>
+</div>
+</div>
+
+
+<!-- =====================================================
+     СТАТЬЯ 25
+     ===================================================== -->
+<div class="article-block" id="art25">
+<div class="article-num">Статья № 25 · Приложения</div>
+<span class="badge badge-app">Приложения</span>
+
+<div class="seo-box">
+  <strong>Title:</strong> Не работает микрофон в Zoom на Windows — причины и как исправить<br>
+  <strong>Description:</strong> Микрофон в Zoom не работает или собеседники вас не слышат? 7 способов исправить: разрешения, настройки звука, драйверы и параметры Zoom.<br>
+  <strong>URL:</strong> /ne-rabotaet-mikrofon-zoom-windows
+</div>
+
+<h2>Не работает микрофон в Zoom на Windows: 7 способов исправить</h2>
+<div class="meta">Категория: Приложения · Обновлено: декабрь 2024 · Время чтения: 6 мин</div>
+
+<div class="toc-wrap">
+  <h3>Содержание</h3>
+  <ol>
+    <li>Почему микрофон не работает в Zoom</li>
+    <li>Быстрая диагностика</li>
+    <li>Пошаговое решение</li>
+    <li>Дополнительные способы</li>
+    <li>FAQ</li>
+    <li>Итог</li>
+  </ol>
+</div>
+
+<div class="intro">
+  Подключились к конференции Zoom, а вас не слышат. Или слышат, но с помехами и заиканием. <strong>Микрофон не работает в Zoom</strong> — проблема, которая часто возникает перед важными встречами. Хорошая новость: в большинстве случаев причина не в оборудовании, а в настройках — Windows, Zoom или звукового драйвера.
+</div>
+
+<h3>Быстрая диагностика: сужаем круг причин</h3>
+<p>Прежде чем лезть в настройки — ответьте на два вопроса:</p>
+<ul>
+  <li><strong>Микрофон работает в других приложениях?</strong> Проверьте в записи голоса (Win+поиск → «Запись звука»). Если там слышно — проблема в Zoom. Если нет — проблема в системе или драйвере.</li>
+  <li><strong>Вас не слышат или вы сами слышите себя тихо?</strong> Первое — проблема с передачей, второе — с усилением микрофона.</li>
+</ul>
+
+<h3>Пошаговое решение</h3>
+<ul class="steps">
+  <li>
+    <div class="step-n">1</div>
+    <div class="step-body">
+      <strong>Проверьте, не замьючен ли микрофон в Zoom</strong>
+      Во время звонка посмотрите на значок микрофона слева внизу. Если он перечёркнут — нажмите на него или нажмите <code>Alt+A</code> для включения. Также проверьте, не включён ли «режим без звука» на уровне гарнитуры (физическая кнопка Mute).
+    </div>
+  </li>
+  <li>
+    <div class="step-n">2</div>
+    <div class="step-body">
+      <strong>Выберите правильный микрофон в настройках Zoom</strong>
+      <code>Zoom → Настройки → Звук → Микрофон</code>. Из выпадающего списка выберите нужное устройство. Если подключена гарнитура — выберите её микрофон. Нажмите «Проверить микрофон» и говорите — должна появиться анимация звука.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">3</div>
+    <div class="step-body">
+      <strong>Разрешите Zoom доступ к микрофону в Windows</strong>
+      <code>Параметры → Конфиденциальность → Микрофон</code> → включите «Разрешить приложениям доступ к микрофону» и убедитесь, что Zoom в списке стоит «Вкл». Без этого разрешения Zoom физически не может получить звук от микрофона.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">4</div>
+    <div class="step-body">
+      <strong>Проверьте уровень громкости микрофона в Windows</strong>
+      Правый клик на значке звука → «Звуки» → вкладка «Запись» → правый клик на вашем микрофоне → «Свойства» → «Уровни». Убедитесь, что уровень микрофона 80–100, а усиление — 0–10 дБ. Если уровень 0 — Windows просто «молчит».
+    </div>
+  </li>
+  <li>
+    <div class="step-n">5</div>
+    <div class="step-body">
+      <strong>Установите микрофон устройством по умолчанию</strong>
+      Правый клик на звуке → «Звуки» → вкладка «Запись» → правый клик на вашем микрофоне → «Использовать по умолчанию» (выберите оба варианта: «Устройство по умолчанию» и «Устройство связи по умолчанию»). Zoom использует именно устройство по умолчанию, если настройки не изменены.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">6</div>
+    <div class="step-body">
+      <strong>Обновите звуковые драйверы</strong>
+      <code>Диспетчер устройств → Звуковые, видео и игровые устройства → [ваша звуковая карта] → Обновить драйвер</code>. Или скачайте драйвер с сайта производителя материнской платы (Realtek HD Audio — наиболее распространённый). Устаревшие аудиодрайверы — частая причина проблем со звуком в Zoom.
+    </div>
+  </li>
+  <li>
+    <div class="step-n">7</div>
+    <div class="step-body">
+      <strong>Отключите подавление шума и улучшение звука в Zoom</strong>
+      <code>Zoom → Настройки → Звук → Подавление фонового шума</code> — установите «Низкое» или «Отключить». Агрессивное подавление шума иногда «давит» и сам голос, делая его неразборчивым. Также снимите галочки с опций «Автоматически настраивать громкость микрофона».
+    </div>
+  </li>
+</ul>
+
+<h3>Дополнительные способы</h3>
+<p><strong>Переустановите Zoom:</strong> удалите полностью (включая папку <code>%AppData%\Zoom</code>), скачайте свежий установщик с <code>zoom.us/download</code>. Чистая установка устраняет повреждённые аудиоконфигурации.</p>
+<p><strong>Запустите Zoom от имени администратора:</strong> правый клик на ярлыке → «Запуск от имени администратора». Иногда Zoom не может получить доступ к аудиоустройствам без повышенных привилегий.</p>
+<p><strong>Отключите эксклюзивный режим:</strong> в свойствах микрофона (<code>Звуки → Запись → Свойства → Дополнительно</code>) снимите галочку «Разрешить приложениям использовать устройство в монопольном режиме». Другое приложение могло «захватить» микрофон эксклюзивно.</p>
+
+<h3>FAQ</h3>
+
+<div class="faq-q">Собеседники слышат эхо от моего микрофона</div>
+<p>Эхо возникает, когда звук из динамиков попадает обратно в микрофон. Решение: используйте гарнитуру с наушниками вместо открытых колонок, или включите «Подавление эха» в настройках Zoom (Настройки → Звук → Подавление эха).</p>
+
+<div class="faq-q">Микрофон работает, но голос прерывается и заикается</div>
+<p>Проблема с процессором или сетью. Закройте лишние приложения, чтобы разгрузить CPU. Проверьте скорость интернета — для Zoom нужно минимум 1,5 Мбит/с на upload. В настройках Zoom снизьте качество видео — это уменьшит нагрузку на процессор.</p>
+
+<div class="faq-q">После обновления Windows перестал работать микрофон в Zoom</div>
+<p>Обновление Windows часто сбрасывает разрешение на доступ к микрофону. Проверьте шаг 3 — разрешения в <code>Параметры → Конфиденциальность → Микрофон</code>. Это решает проблему в большинстве случаев после обновлений.</p>
+
+<div class="faq-q">Микрофон гарнитуры Bluetooth не работает в Zoom</div>
+<p>Bluetooth-гарнитуры часто используют профиль HFP (Hands-Free Profile) для звонков — он даёт низкое качество звука (8 кГц, моно). Убедитесь, что в настройках Zoom выбрана именно гарнитура, а не другой микрофон. Попробуйте отключить и снова подключить гарнитуру.</p>
+
+<p><strong>Итог.</strong> Если микрофон не работает в Zoom — сначала проверьте, не замьючен ли он (Alt+A), и убедитесь, что Zoom выбрал правильный микрофон в настройках. Затем проверьте разрешения в Windows (<code>Конфиденциальность → Микрофон</code>) и уровень громкости в настройках звука. Эти три шага решают 80% проблем.</p>
+
+<div class="related">
+  <h3>📎 Похожие статьи</h3>
+  <ul>
+    <li><a href="/zoom-ne-rabotaet-kamera">Zoom не работает камера — как исправить</a></li>
+    <li><a href="/pochemu-ne-rabotaet-zvuk-windows-10">Почему не работает звук в Windows 10</a></li>
+    <li><a href="/telegram-ne-otpravlyaet-golosovye">Telegram не отправляет голосовые сообщения</a></li>
+  </ul>
+</div>
+</div>
+
+<hr>
+<p style="color:#aaa; font-size:.82rem; text-align:center">ФиксБаг · Статьи 16–25 готовы к публикации · Следующая партия: статьи 26–35</p>
+
+</body>
+</html>
